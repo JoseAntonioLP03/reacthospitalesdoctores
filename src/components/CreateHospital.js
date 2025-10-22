@@ -1,6 +1,7 @@
 import React, { Component } from 'react'
 import axios from 'axios'
 import Global from '../Global'
+import { Navigate } from 'react-router-dom';
 
 export default class CreateHospital extends Component {
     url = Global.apiHospitales;
@@ -26,18 +27,24 @@ export default class CreateHospital extends Component {
 
         axios.post(this.url+request,hospital).then(response => {
             this.setState({
-                mensaje:"Hospital insertado: " + hospital.nombre
+                mensaje:"Hospital insertado: " + hospital.nombre,
+                status: true
             })
         })
     }
 
     state = {
-        mensaje: ""
+        mensaje: "",
+        status: false
     }
 
     render() {
         return (
         <div>
+            {
+                this.state.status == true &&
+                <Navigate to="/hospitales"/>
+            }
             <h1 style={{color:"darkgreen"}}>Create Hospital</h1>
             <h3 style={{color:"green"}}>
                 {this.state.mensaje}

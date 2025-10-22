@@ -1,5 +1,5 @@
 import React, { Component } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Navigate, NavLink } from 'react-router-dom'
 import axios from 'axios'
 import Global from '../Global'
 
@@ -40,6 +40,9 @@ export default class MenuHospitales extends Component {
                 </NavLink>
                 </li>
                 <li className="nav-item">
+                <NavLink className="nav-link active" aria-current="page" to="/hospitales">
+                    Hospitales
+                </NavLink>
                 </li>
                 <li className="nav-item dropdown">
                 <a className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
